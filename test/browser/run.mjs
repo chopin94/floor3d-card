@@ -7059,3 +7059,44 @@ test(
     await page.close();
   },
 );
+
+test(
+  'room labels: they hide with the level of their room, also when their value changes',
+  { timeout: TIMEOUT },
+  async () => {
+    const temperature = (state) => ({ state: String(state), attributes: { unit_of_measurement: '°C' } });
+    const { page, errors } = await open(
+      house({
+        objfile: 'levels.obj',
+        sun: 'no',
+        room_colors: 'temperature',
+        rooms: [
+          { name: 'Living', object_id: 'floor_living', temperature: 'sensor.t_living' },
+          { name: 'Bedroom', object_id: 'floor_bed', temperature: 'sensor.t_bed' },
+        ],
+      }),
+      states({ 'sensor.t_living': temperature(21), 'sensor.t_bed': temperature(18) }),
+    );
+    await page.evaluate(() => window.__card._setMapMode('temperature'));
+    const shown = () =>
+      page.evaluate(() => window.__card._roomMaps._views.filter((r) => r.label?.visible).map((r) => r.labelText));
+    const level = (n) => page.evaluate((i) => window.__card._setVisibleLevel(i), n);
+    assert.equal((await shown()).length, 2, 'both floors: both labels');
+    await level(0);
+    assert.equal((await shown()).length, 1, 'the bedroom is hidden: its label too');
+    assert.match((await shown())[0], /21/);
+    // A new value redraws the label, which stays hidden with its level.
+    await setIn(page, 'sensor.t_bed', '19');
+    await until(page, () => window.__card._roomMaps._views.some((r) => /19/.test(r.labelText)), null, 'the new value');
+    assert.equal((await shown()).length, 1, 'still hidden');
+    await level(1);
+    assert.equal((await shown()).length, 1);
+    assert.match((await shown())[0], /19/, 'the bedroom has its new value');
+    // Another map, without labels: showing the levels again doesn't bring the old ones back.
+    await page.evaluate(() => window.__card._setMapMode('none'));
+    await level(-1);
+    assert.deepEqual(await shown(), [], 'no map, no labels');
+    assert.deepEqual(errors, []);
+    await page.close();
+  },
+);

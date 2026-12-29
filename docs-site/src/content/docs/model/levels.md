@@ -16,6 +16,6 @@ With more than one level the card shows a column of buttons at the top left: the
 
 A view can show a level of its own (`level`): only that level is shown, and a view without `level` shows all of them.
 
-The card hides what belongs to a hidden level: lamps and their light, info boxes, the icons of the cameras. When a tap takes the camera to something (the status box, an alarm), its level and the levels under it are shown, and those above it hidden, so that they don't cover it.
+The card hides what belongs to a hidden level: lamps and their light, info boxes, the labels of the rooms, the icons of the cameras. When a tap takes the camera to something (the status box, an alarm), its level and the levels under it are shown, and those above it hidden, so that they don't cover it.
 
 A house with a basement sets `ground_floor_level`, the height of the basement, so that the ground under the house is at the floor of the ground floor; with only the basement shown, the ground opens over it.
