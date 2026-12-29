@@ -7100,3 +7100,53 @@ test(
     await page.close();
   },
 );
+
+test(
+  'doors: open while on, open or opening, closed with the other states, swinging and sliding',
+  { timeout: TIMEOUT },
+  async () => {
+    const door = (entity, object_id, options) => ({
+      entity,
+      type3d: 'door',
+      object_id,
+      door: { side: 'left', ...options },
+    });
+    const { page, errors } = await open(
+      house({
+        entities: [
+          door('cover.swing', 'tv_body', { doortype: 'swing', direction: 'inner', degrees: 90 }),
+          door('cover.slide', 'wardrobe', { doortype: 'slide', percentage: 100 }),
+        ],
+      }),
+      states({
+        'cover.swing': { state: 'closed', attributes: {} },
+        'cover.slide': { state: 'closed', attributes: {} },
+      }),
+    );
+    const boxes = async () => [await worldBox(page, 'tv_body'), await worldBox(page, 'wardrobe')].flat(2);
+    const closed = await boxes();
+    const moved = async () => {
+      const now = await boxes();
+      return [0, 6].map((from) => now.slice(from, from + 6).some((v, i) => Math.abs(v - closed[from + i]) > 1));
+    };
+    for (const [state, open] of [
+      ['opening', true],
+      ['open', true],
+      ['closing', false],
+      ['closed', false],
+      ['open', true],
+      ['unavailable', false],
+      ['on', true],
+      ['off', false],
+    ]) {
+      await page.evaluate(
+        (state) => ['cover.swing', 'cover.slide'].forEach((id) => window.__setState(id, state)),
+        state,
+      );
+      await still(page);
+      assert.deepEqual(await moved(), [open, open], state + ': [swing, slide] open');
+    }
+    assert.deepEqual(errors, []);
+    await page.close();
+  },
+);

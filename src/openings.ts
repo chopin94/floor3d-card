@@ -330,7 +330,7 @@ export class Openings {
       const targetRotation: THREE.Vector3 = new THREE.Vector3(0, 0, 0);
       const direction = entity.door.swing_direction || entity.door.direction;
 
-      if (this.host.states[index] == 'on') {
+      if (isOpen(this.host.states[index])) {
         if (direction == 'inner') {
           if (this._axis_for_door[index].y == 1) {
             targetRotation.y = (-Math.PI * this._degrees[index]) / 180;
@@ -377,7 +377,7 @@ export class Openings {
 
     size.subVectors(bbox.max, bbox.min);
 
-    if (doorstate == 'on' || doorstate == 'open') {
+    if (isOpen(doorstate)) {
       if (side == 'left') {
         if (size.x > size.z) {
           translate.z += 0;
