@@ -24,6 +24,9 @@
     "hideZoomMenu": "Pulsanti al posto del menu Viste",
     "hideLevelsMenu": "Nascondi il menu dei piani",
     "initialLevel": "Piano iniziale",
+    "camera_min_distance": "Zoom più vicino",
+    "camera_max_distance": "Zoom più lontano",
+    "camera_pan": "Spostare la vista (due dita, tasto destro)",
     "globalLightPower": "Luce che segue la telecamera",
     "light_power": "Potenza delle lampade",
     "exposure": "Esposizione",
@@ -178,10 +181,6 @@
     "weather_count": "Previsioni mostrate",
     "weather_effects": "Meteo in 3D",
     "weather_density": "Densità del meteo",
-    "weather_clouds": "Nuvole",
-    "weather_clouds_opacity": "Opacità delle nuvole",
-    "weather_clouds_house": "Nuvole sopra la casa",
-    "weather_clouds_radius": "Fin dove arrivano le nuvole",
     "status_position": "Posizione",
     "energy_power": "Consumo della casa",
     "energy_solar": "Produzione solare",
@@ -240,7 +239,11 @@
     "model_scale": "Scala del modello",
     "model_rotation": "Rotazione del modello",
     "sensor_heading": "Sensore della direzione",
-    "picture": "Immagine"
+    "picture": "Immagine",
+    "weather_clouds": "Nuvole",
+    "weather_clouds_opacity": "Opacità delle nuvole",
+    "weather_clouds_house": "Nuvole sopra la casa",
+    "weather_clouds_radius": "Fin dove arrivano le nuvole"
   },
   "helpers": {
     "path": "Per esempio /local/floor3d/",
@@ -290,6 +293,9 @@
     "text": "Un testo, dove $entity è lo stato, oppure un template [[[ ]]] come entity_template. Vuoto: lo stato con la sua unità",
     "url_zoom": "Il nome di un parametro, per esempio area: ?area=cucina mostra la vista cucina",
     "initialLevel": "Mostrato all'apertura della card e con la vista iniziale. Vuoto: tutti i piani",
+    "camera_min_distance": "Quanto la telecamera si avvicina al punto che guarda. Vuoto: dalla grandezza del modello",
+    "camera_max_distance": "Quanto la telecamera si allontana. Vuoto: 14 volte il raggio del modello",
+    "camera_pan": "Lungo il terreno la vista non va mai sotto terra né su nel cielo",
     "level": "La vista mostra solo questo piano. Vuoto: tutti i piani",
     "object_id_entity": "Un oggetto, un <gruppo>, o un nome con * per tutti gli oggetti corrispondenti (Lampada_*)",
     "language": "Della card e di questo editor",
@@ -319,10 +325,6 @@
     "weather_count": "Predefinito 4, 0 per il solo meteo attuale",
     "weather_effects": "Pioggia, neve, nuvole, lampi e vento attorno alla casa, dall'entità meteo qui sopra. Mai sopra il tetto né nelle stanze. Un pulsante accanto ai menu li spegne su un dispositivo",
     "weather_density": "Predefinito 1; la metà con qualità bassa",
-    "weather_clouds": "Il manto segue la copertura nuvolosa dell'entità meteo e il suo vento",
-    "weather_clouds_opacity": "Predefinita 0.85",
-    "weather_clouds_house": "Quanto ne resta sopra la casa: 0 niente, 1 come altrove. Predefinito 0.3",
-    "weather_clouds_radius": "Vuoto: 6 volte il raggio del modello",
     "energy_grid": "Positiva dalla rete, negativa verso la rete",
     "energy_battery": "In %",
     "energy_plugs": "Vuoto: i sensori di potenza delle stanze. Un tocco su una presa va alla sua stanza",
@@ -376,7 +378,11 @@
     "model_scale": "Il modello è in metri: 100 per una casa in centimetri (Sweet Home 3D). Predefinito 1",
     "model_rotation": "Per un modello il cui davanti non guarda verso +X. Predefinito 0",
     "sensor_heading": "Un sensore con la direzione in gradi, da x verso y come i sensori X e Y: il modello si gira verso di essa",
-    "override_picture": "Il suo indirizzo, per esempio /local/console.png. La prima riga la cui entità è nel suo stato dà l’immagine, anche mentre l’entità dello schermo è spenta"
+    "override_picture": "Il suo indirizzo, per esempio /local/console.png. La prima riga la cui entità è nel suo stato dà l’immagine, anche mentre l’entità dello schermo è spenta",
+    "weather_clouds": "Il manto segue la copertura nuvolosa dell'entità meteo e il suo vento",
+    "weather_clouds_opacity": "Predefinita 0.85",
+    "weather_clouds_house": "Quanto ne resta sopra la casa: 0 niente, 1 come altrove. Predefinito 0.3",
+    "weather_clouds_radius": "Vuoto: 6 volte il raggio del modello"
   },
   "options": {
     "language": {
@@ -480,9 +486,9 @@
       "flat": "Piatto sulla faccia più grande",
       "model": "Mappatura del modello"
     },
-    "weather_clouds": {
-      "puffs": "Sbuffi attorno alla casa",
-      "layer": "Un manto sopra tutto, come in una mappa meteo"
+    "camera_pan": {
+      "screen": "In alto, in basso e di lato sullo schermo",
+      "ground": "Lungo il terreno"
     },
     "walls": {
       "none": "Interi",
@@ -498,6 +504,10 @@
       "none": "Nessuna",
       "music": "Note (media player)",
       "air": "Aria (climate)"
+    },
+    "weather_clouds": {
+      "puffs": "Sbuffi attorno alla casa",
+      "layer": "Un manto sopra tutto, come in una mappa meteo"
     }
   },
   "types": {

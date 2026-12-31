@@ -24,6 +24,9 @@
     "hideZoomMenu": "Schaltflächen statt Ansichten-Menü",
     "hideLevelsMenu": "Etagenmenü ausblenden",
     "initialLevel": "Startetage",
+    "camera_min_distance": "Nächster Zoom",
+    "camera_max_distance": "Weitester Zoom",
+    "camera_pan": "Ansicht verschieben (zwei Finger, rechte Taste)",
     "globalLightPower": "Licht, das der Kamera folgt",
     "light_power": "Lampenleistung",
     "exposure": "Belichtung",
@@ -178,10 +181,6 @@
     "weather_count": "Angezeigte Vorhersagen",
     "weather_effects": "Wetter in 3D",
     "weather_density": "Wetterdichte",
-    "weather_clouds": "Wolken",
-    "weather_clouds_opacity": "Deckkraft der Wolken",
-    "weather_clouds_house": "Wolken über dem Haus",
-    "weather_clouds_radius": "Wie weit die Wolken reichen",
     "status_position": "Position",
     "energy_power": "Verbrauch des Hauses",
     "energy_solar": "Solarleistung",
@@ -240,7 +239,11 @@
     "model_scale": "Maßstab des Modells",
     "model_rotation": "Drehung des Modells",
     "sensor_heading": "Sensor der Richtung",
-    "picture": "Bild"
+    "picture": "Bild",
+    "weather_clouds": "Wolken",
+    "weather_clouds_opacity": "Deckkraft der Wolken",
+    "weather_clouds_house": "Wolken über dem Haus",
+    "weather_clouds_radius": "Wie weit die Wolken reichen"
   },
   "helpers": {
     "path": "Zum Beispiel /local/floor3d/",
@@ -290,6 +293,9 @@
     "text": "Ein Text, in dem $entity der Zustand ist, oder ein Template [[[ ]]] wie entity_template. Leer: der Zustand mit seiner Einheit",
     "url_zoom": "Ein Parametername, z. B. area: ?area=kueche zeigt die Ansicht kueche",
     "initialLevel": "Gezeigt beim Öffnen der Karte und mit der Startansicht. Leer: alle Etagen",
+    "camera_min_distance": "Wie nah die Kamera an den Punkt kommt, den sie ansieht. Leer: nach der Größe des Modells",
+    "camera_max_distance": "Wie weit sich die Kamera entfernt. Leer: das 14-Fache des Modellradius",
+    "camera_pan": "Entlang des Bodens geht die Ansicht nie unter ihn oder in den Himmel",
     "level": "Die Ansicht zeigt nur diese Etage. Leer: alle Etagen",
     "object_id_entity": "Ein Objekt, eine <Gruppe> oder ein Name mit * für alle passenden Objekte (Lampe_*)",
     "language": "Der Karte und dieses Editors",
@@ -319,10 +325,6 @@
     "weather_count": "Standard 4, 0 nur für das aktuelle Wetter",
     "weather_effects": "Regen, Schnee, Wolken, Blitze und Wind rund um das Haus, von der Wetter-Entität oben. Nie über dem Dach oder in den Räumen. Eine Schaltfläche bei den Menüs schaltet sie auf einem Gerät aus",
     "weather_density": "Standard 1; die Hälfte bei niedriger Qualität",
-    "weather_clouds": "Die Schicht folgt der Bewölkung der Wetter-Entität und ihrem Wind",
-    "weather_clouds_opacity": "Standard 0.85",
-    "weather_clouds_house": "Was davon über dem Haus bleibt: 0 nichts, 1 wie anderswo. Standard 0.3",
-    "weather_clouds_radius": "Leer: das 6-Fache des Modellradius",
     "energy_grid": "Positiv aus dem Netz, negativ ins Netz",
     "energy_battery": "In %",
     "energy_plugs": "Leer: die Leistungssensoren der Räume. Ein Tippen auf eine Steckdose geht zu ihrem Raum",
@@ -376,7 +378,11 @@
     "model_scale": "Das Modell ist in Metern: 100 für ein Haus in Zentimetern (Sweet Home 3D). Standard 1",
     "model_rotation": "Für ein Modell, dessen Vorderseite nicht nach +X zeigt. Standard 0",
     "sensor_heading": "Ein Sensor mit der Richtung in Grad, von x nach y wie die Sensoren X und Y: das Modell dreht sich dorthin",
-    "override_picture": "Seine Adresse, etwa /local/console.png. Die erste Zeile, deren Entität in ihrem Zustand ist, gibt das Bild, auch wenn die Entität des Bildschirms aus ist"
+    "override_picture": "Seine Adresse, etwa /local/console.png. Die erste Zeile, deren Entität in ihrem Zustand ist, gibt das Bild, auch wenn die Entität des Bildschirms aus ist",
+    "weather_clouds": "Die Schicht folgt der Bewölkung der Wetter-Entität und ihrem Wind",
+    "weather_clouds_opacity": "Standard 0.85",
+    "weather_clouds_house": "Was davon über dem Haus bleibt: 0 nichts, 1 wie anderswo. Standard 0.3",
+    "weather_clouds_radius": "Leer: das 6-Fache des Modellradius"
   },
   "options": {
     "language": {
@@ -480,9 +486,9 @@
       "flat": "Flach auf der größten Fläche",
       "model": "Abbildung des Modells"
     },
-    "weather_clouds": {
-      "puffs": "Wölkchen rund um das Haus",
-      "layer": "Eine Schicht über allem, wie auf einer Wetterkarte"
+    "camera_pan": {
+      "screen": "Auf dem Bildschirm nach oben, unten und zur Seite",
+      "ground": "Entlang des Bodens"
     },
     "walls": {
       "none": "Ganz",
@@ -498,6 +504,10 @@
       "none": "Keine",
       "music": "Noten (Mediaplayer)",
       "air": "Luft (Klima)"
+    },
+    "weather_clouds": {
+      "puffs": "Wölkchen rund um das Haus",
+      "layer": "Eine Schicht über allem, wie auf einer Wetterkarte"
     }
   },
   "types": {
