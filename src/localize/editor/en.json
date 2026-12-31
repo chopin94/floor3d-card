@@ -181,6 +181,10 @@
     "weather_count": "Forecasts shown",
     "weather_effects": "Weather in 3D",
     "weather_density": "Weather density",
+    "weather_clouds": "Clouds",
+    "weather_clouds_opacity": "Opacity of the clouds",
+    "weather_clouds_house": "Clouds over the house",
+    "weather_clouds_radius": "How far the clouds go",
     "status_position": "Position",
     "energy_power": "Power of the house",
     "energy_solar": "Solar power",
@@ -318,6 +322,10 @@
     "weather_count": "Default 4, 0 for the weather now only",
     "weather_effects": "Rain, snow, clouds, lightning and wind around the house, from the weather entity above. Never over the roof or in the rooms. A button by the menus turns it off on a device",
     "weather_density": "Default 1; half of it with quality low",
+    "weather_clouds": "The layer follows the cloud coverage of the weather entity, and its wind",
+    "weather_clouds_opacity": "Default 0.85",
+    "weather_clouds_house": "What is left of them over the house: 0 none, 1 as elsewhere. Default 0.3",
+    "weather_clouds_radius": "Empty: 6 times the radius of the model",
     "energy_grid": "Positive from the grid, negative to it",
     "energy_battery": "In %",
     "energy_plugs": "Empty: the power sensors of the rooms. A tap on a plug goes to its room",
@@ -498,6 +506,10 @@
     "mapping": {
       "flat": "Flat on the largest face",
       "model": "Mapping of the model"
+    },
+    "weather_clouds": {
+      "puffs": "Puffs around the house",
+      "layer": "A layer over everything, as on a weather map"
     },
     "walls": {
       "none": "Whole",

@@ -539,3 +539,18 @@ test('wall tablet: kiosk, its seconds and the quality written as the card reads 
   assert.equal(off.quality, 'auto');
   assert.equal(off.kiosk_idle, 0, 'never back: kept');
 });
+
+test('weather_clouds: puffs and the defaults of the layer left out, its numbers written as numbers', () => {
+  const c = cleanConfig({
+    weather_clouds: 'layer',
+    weather_clouds_radius: '9000',
+    weather_clouds_opacity: '0.85',
+    weather_clouds_house: '0.5',
+    entities: [],
+  });
+  assert.equal(c.weather_clouds, 'layer');
+  assert.equal(c.weather_clouds_radius, 9000);
+  assert.ok(!('weather_clouds_opacity' in c), 'the default');
+  assert.equal(c.weather_clouds_house, 0.5);
+  assert.ok(!('weather_clouds' in cleanConfig({ weather_clouds: 'puffs', entities: [] })));
+});
